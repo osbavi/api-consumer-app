@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consumo de API: Fetch y Axios</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="page">
+    <div class="container">
+      <header class="header">
+        <h1 class="header__title">Consumo de datos de API con Fetch y Axios</h1>
+
+        <form class="controls" id="search-form">
+          <label class="controls__label" for="api-select">Método:</label>
+          <select
+            class="controls__select"
+            id="api-select"
+            aria-describedby="api-select-desc">
+            <option value="fetch">Utilizar Fetch</option>
+            <option value="axios">Utilizar Axios</option>
+          </select>
+
+          <span id="api-select-desc" class="sr-only"
+            >Selecciona la tecnología para la petición HTTP</span
+          >
+
+          <label for="search-input" class="sr-only">Término de búsqueda</label>
+          <input
+            class="controls__input"
+            type="text"
+            id="search-input"
+            placeholder="Buscar por palabra clave..."
+            aria-label="Término de búsqueda" />
+
+          <button
+            class="controls__button controls__button--primary"
+            id="fetch-btn"
+            type="submit">
+            Obtener datos
+          </button>
+        </form>
+      </header>
+
+      <main class="main">
+        <div class="loader" id="loading" role="status" aria-live="polite" hidden></div>Cargando datos, por favor espere...</div>
+
+        <p class="error" id="error" role="alert" hidden></p>
+        
+        <section class="results" id="results" aria-live="polite" aria-atomic="false">
+          <!-- los datos obtenidos de la api se insertaran dinámicamente -->
+        </section>
+
+        <nav class="pagination" id="pagination" aria-label="Navegación de paginación de resultados">
+          <!-- Los botones de paginación (1, 2, 3...) se generarán dinámicamente con JS -->
+        </nav>
+      </main>
+    </div>
+    <!-- CDN de Axios (antes de nuestro script) -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Nuestro script -->
+    <script src="main.js"></script>
+  </body>
+</html>
