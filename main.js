@@ -141,16 +141,12 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  // preparamos ui para la nueva busqueda
-  hideError();
-  clearResults();
-  showLoading();
+  currentPage = 1;
 
   console.log(
     `Buscando: "${searchTerm}" con método: ${apiSelector.value} en la página ${currentPage}`,
   );
 
-  currentPage = 1;
   await fetchData();
 });
 
