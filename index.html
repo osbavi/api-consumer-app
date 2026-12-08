@@ -44,15 +44,20 @@
       </header>
 
       <main class="main">
-        <div class="loader" id="loading" role="status" aria-live="polite" hidden></div>Cargando datos, por favor espere...</div>
+        <div class="loader" id="loading" role="status" aria-live="polite" hidden>
+          Cargando datos, por favor espere...
+        </div>
 
         <p class="error" id="error" role="alert" hidden></p>
-        
+
         <section class="results" id="results" aria-live="polite" aria-atomic="false">
           <!-- los datos obtenidos de la api se insertaran dinámicamente -->
         </section>
 
-        <nav class="pagination" id="pagination" aria-label="Navegación de paginación de resultados">
+        <nav
+          class="pagination"
+          id="pagination"
+          aria-label="Navegación de paginación de resultados">
           <!-- Los botones de paginación (1, 2, 3...) se generarán dinámicamente con JS -->
         </nav>
       </main>
