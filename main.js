@@ -32,9 +32,14 @@ const resultsContainer = document.getElementById("results"); // Grid donde se re
 const paginationContainer = document.getElementById("pagination"); // Contenedor de botones de paginación
 
 /**
- * Muestra el indicador de carga ("Cargando datos, por favor espere...").
- * Utiliza la propiedad nativa `hidden` del elemento.
+ * Muestra el indicador de carga ("Cargando datos, por favor espere...")
+ * y deshabilita temporalmente los controles del formulario para evitar
+ * cambios de método o peticiones duplicadas mientras se resuelve la carga.
+ *
  * @returns {void}
+ *
+ * @sideeffect Muestra `loadingElement` (`hidden = false`) y deshabilita
+ * `apiSelector`, `searchInput` y `fetchButton`.
  */
 function showLoading() {
   loadingElement.hidden = false;
@@ -44,8 +49,13 @@ function showLoading() {
 }
 
 /**
- * Oculta el indicador de carga.
+ * Oculta el indicador de carga y vuelve a habilitar los controles del formulario
+ * una vez finalizada la petición (con éxito o con error).
+ *
  * @returns {void}
+ *
+ * @sideeffect Oculta `loadingElement` (`hidden = true`) y habilita
+ * `apiSelector`, `searchInput` y `fetchButton`.
  */
 function hideLoading() {
   loadingElement.hidden = true;
@@ -181,8 +191,11 @@ async function fetchData() {
     }
   } catch (error) {
     /*
-    Aquí capturamos cualquier error que haya sido "relanzado" (throw) por las funciones de Fetch/Axios
-    Extrae el primer número del mensaje de error (código HTTP) y lo guarda como texto. Si encuentra un número, devuelve un array donde la primera posición ([0]) es ese número como texto (["404"]). Si no encuentra números, devuelve null.
+    Aquí capturamos cualquier error que haya sido "relanzado" (throw) por las funciones 
+    de Fetch/Axios.
+    Extrae el primer número del mensaje de error (código HTTP) y lo guarda como texto. 
+    Si encuentra un número, devuelve un array donde la primera posición ([0]) es ese 
+    número como texto (["404"]). Si no encuentra números, devuelve null.
     */
     const statusCode = error.message.match(/\d+/)?.[0];
     showError(error.message, statusCode ? parseInt(statusCode) : null);
