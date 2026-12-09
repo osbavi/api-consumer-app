@@ -49,21 +49,19 @@
 
         <p class="error" id="error" role="alert" hidden></p>
 
-        <section class="results" id="results" aria-live="polite" aria-atomic="false">
-          <!-- los datos obtenidos de la api se insertaran dinámicamente -->
-        </section>
+        <section
+          class="results"
+          id="results"
+          aria-live="polite"
+          aria-atomic="false"></section>
 
         <nav
           class="pagination"
           id="pagination"
-          aria-label="Paginación de resultados">
-          <!-- Los controles de paginación (Anterior, indicador y Siguiente) se generarán dinámicamente con JS -->
-        </nav>
+          aria-label="Paginación de resultados"></nav>
       </main>
     </div>
-    <!-- CDN de Axios (antes de nuestro script) -->
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <!-- Nuestro script -->
     <script src="main.js"></script>
   </body>
 </html>
