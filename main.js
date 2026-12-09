@@ -232,42 +232,61 @@ function displayResults(items, totalItems) {
 }
 
 /**
- * Genera dinámicamente los botones de paginación según el total de elementos.
- * Cada botón, al hacer clic, actualiza `currentPage` y vuelve a llamar a `fetchData()`.
+ * Genera los controles de paginación ("Anterior", indicador de página y "Siguiente").
+ * Evita renderizar cientos de botones numéricos y soporta APIs que no informen
+ * el total de registros (como cabeceras `X-Total-Count` ausentes).
+ * Cada botón activo actualiza `currentPage` y vuelve a llamar a `fetchData()`.
  *
- * @param {number} totalItems - Total de elementos devueltos por la API.
+ * @param {number} totalItems - Total de elementos devueltos por la API (0 o falsy si se desconoce).
  * @returns {void}
  *
- * @sideeffect Modifica `paginationContainer` y escucha clics en los botones generados.
+ * @sideeffect Limpia y modifica `paginationContainer`, lee `resultsContainer.children`
+ * y registra listeners de clic en los botones generados.
  */
 function setupPagination(totalItems) {
   paginationContainer.innerHTML = "";
+  const totalPages = totalItems ? Math.ceil(totalItems / itemsPerPage) : null;
 
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  // Obtenemos cuántos elementos se han pintado en pantalla sin pedir un segundo parámetro
+  const itemsMostrados = resultsContainer.children.length;
 
-  if (totalPages <= 1) {
-    return;
-  }
-  for (let i = 1; i <= totalPages; i++) {
+  // Si sabemos el total y solo hay 1 página, no mostramos paginación
+  if (totalPages !== null && totalPages <= 1) return;
+
+  // Si desconocemos el total, estamos en la página 1 y hay menos elementos que el límite, tampoco mostramos paginación
+  if (!totalPages && currentPage === 1 && itemsMostrados < itemsPerPage) return;
+
+  // Función auxiliar para crear botones
+  const addButton = (texto, nuevaPagina, deshabilitado) => {
     const btn = document.createElement("button");
-    btn.textContent = i;
+    btn.textContent = texto;
     btn.classList.add("pagination__button");
-
-    // La página actual se muestra deshabilitada y destacada
-    if (i === currentPage) {
-      btn.disabled = true;
-      btn.classList.add("pagination__button--active");
-    }
-
-    // Al hacer clic, cambia de página y recarga los datos
+    btn.disabled = deshabilitado;
     btn.addEventListener("click", () => {
-      currentPage = i;
-      console.log(`Navegando a página ${currentPage}`);
+      currentPage = nuevaPagina;
       fetchData();
     });
-
     paginationContainer.appendChild(btn);
-  }
+  };
+
+  // 1. Botón Anterior
+  addButton("« Anterior", currentPage - 1, currentPage === 1);
+
+  // 2. Indicador central
+  const info = document.createElement("span");
+  info.classList.add("pagination__info");
+  info.textContent = totalPages
+    ? `Página ${currentPage} de ${totalPages}`
+    : `Página ${currentPage}`;
+  paginationContainer.appendChild(info);
+
+  // 3. Botón Siguiente
+  // Si no hay cabecera (totalPages es null), se desactiva cuando hay menos elementos que el límite
+  const isLastPage = totalPages
+    ? currentPage >= totalPages
+    : itemsMostrados < itemsPerPage;
+
+  addButton("Siguiente »", currentPage + 1, isLastPage);
 }
 
 /**
