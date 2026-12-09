@@ -111,8 +111,16 @@
 .controls__button:hover {
   background-color: #2980b9;
 }
+
 .controls__button:disabled {
   opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.controls__select:disabled,
+.controls__input:disabled {
+  background-color: #e9ecef;
+  opacity: 0.7;
   cursor: not-allowed;
 }
 

@@ -22,6 +22,7 @@ const itemsPerPage = 10;
  * Referencias a los elementos del DOM necesarios para la aplicación.
  * Se obtienen una sola vez al cargar el script para evitar consultas repetidas.
  */
+const fetchButton = document.getElementById("fetch-btn"); // Botón de envío
 const searchForm = document.getElementById("search-form"); // Formulario de búsqueda
 const apiSelector = document.getElementById("api-select"); // Selector Fetch/Axios
 const searchInput = document.getElementById("search-input"); // Campo de texto de búsqueda
@@ -37,6 +38,9 @@ const paginationContainer = document.getElementById("pagination"); // Contenedor
  */
 function showLoading() {
   loadingElement.hidden = false;
+  apiSelector.disabled = true;
+  searchInput.disabled = true;
+  fetchButton.disabled = true;
 }
 
 /**
@@ -45,6 +49,9 @@ function showLoading() {
  */
 function hideLoading() {
   loadingElement.hidden = true;
+  apiSelector.disabled = false;
+  searchInput.disabled = false;
+  fetchButton.disabled = false;
 }
 
 /**
